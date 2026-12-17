@@ -94,9 +94,8 @@ src/
 
  
 
-**Ing. Renan Sigcha** 
-**Ing. Jefferson Sanchez**
-## Requisitos
-- [repositoiro]( https://github.com/Jeffs4nchez)  
  
+## Desarrollado por:
+- **Ing. Renan Sigcha**[repositoiro](https://github.com/RenanSigcha)
+- - **Ing. Jefferson Sanchez**[repositoiro]( https://github.com/Jeffs4nchez)  
 Desarrollado para el grupo de investigación de la Universidad Estatal de Bolívar.
