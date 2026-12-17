@@ -2,7 +2,7 @@
 
 Geoportal de los emprendimientos que transforman materia prima en las parroquias rurales del cantón Guaranda (Bolívar, Ecuador). Proyecto de investigación de la **Universidad Estatal de Bolívar (UEB)**.
 
-Este repositorio contiene la aplicación web: el sitio público y el panel de administración. La API está en [sistema-emprendimientos-ueb-backend](https://github.com/Jeffs4nchez/sistema-emprendimientos-ueb-backend).
+Este repositorio contiene la aplicación web: el sitio público y el panel de administración. La API está en [sistema-emprendimientos-ueb-backend]( https://github.com/RenanSigcha/GeoEmprende/tree/main/Backend).
 
 ![Página de inicio](docs/capturas/inicio.jpg)
 
