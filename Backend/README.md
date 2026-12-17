@@ -2,7 +2,7 @@
 
 API REST del geoportal de emprendimientos de las parroquias rurales del cantón Guaranda (Bolívar, Ecuador). Proyecto de investigación de la **Universidad Estatal de Bolívar (UEB)**.
 
-Este repositorio contiene el servidor: base de datos, autenticación, archivos, reportes e importación. La aplicación web está en [sistema-emprendimientos-ueb-frontend](https://github.com/Jeffs4nchez/sistema-emprendimientos-ueb-frontend).
+Este repositorio contiene el servidor: base de datos, autenticación, archivos, reportes e importación. L 
 
 ## Funcionalidades
 
@@ -99,8 +99,4 @@ resources/views/reportes/   Plantillas de los reportes PDF
 routes/api.php              Rutas de la API
 ```
 
-## Autor
-
-**Ing. Jefferson Sánchez** · Ingeniero de Software · [GitHub](https://github.com/Jeffs4nchez)
-
-Desarrollado para el grupo de investigación de la Universidad Estatal de Bolívar.
+ 
