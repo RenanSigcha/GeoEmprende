@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/*
+ * Sistema visual (ver DESIGN.md en la raíz del proyecto).
+ * Letras: Alegreya (títulos) + Alegreya Sans (texto), de Huerta Tipográfica (Argentina): humanistas, de trazo a mano.
+ * Colores: el azul y el rojo de la UEB como respaldo + tonos de tierra de Guaranda, todos apagados (nada chillón).
+ * Los grises de Tailwind (slate) se reemplazan por grises cálidos, así toda la app deja el gris azulado frío.
+ */
+@theme {
+  --font-sans: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Alegreya', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+
+  --color-white: oklch(0.995 0.003 80);
+  --color-black: oklch(0.15 0.01 60);
+
+  /* Grises cálidos (papel, adobe) */
+  --color-slate-50: oklch(0.982 0.005 80);
+  --color-slate-100: oklch(0.958 0.008 78);
+  --color-slate-200: oklch(0.915 0.010 75);
+  --color-slate-300: oklch(0.855 0.012 72);
+  --color-slate-400: oklch(0.70 0.014 70);
+  --color-slate-500: oklch(0.545 0.015 66);
+  --color-slate-600: oklch(0.465 0.016 64);
+  --color-slate-700: oklch(0.385 0.016 62);
+  --color-slate-800: oklch(0.30 0.014 60);
+  --color-slate-900: oklch(0.225 0.012 60);
+  --color-slate-950: oklch(0.16 0.010 60);
+
+  /* UEB: azul del logo (ancla de la marca) y su rojo, un poco más apagado */
+  --color-ueb-50: oklch(0.965 0.010 250);
+  --color-ueb-100: oklch(0.925 0.022 250);
+  --color-ueb-700: oklch(0.36 0.085 255);
+  --color-ueb-800: oklch(0.29 0.075 255);
+  --color-ueb-900: oklch(0.235 0.065 255);
+  --color-ueb-rojo: oklch(0.55 0.15 33);
+
+  /* Tierra de Guaranda: arcilla, maíz y páramo (siempre suaves) */
+  --color-arcilla-50: oklch(0.965 0.018 55);
+  --color-arcilla-100: oklch(0.925 0.035 52);
+  --color-arcilla-600: oklch(0.54 0.095 42);
+  --color-arcilla-700: oklch(0.46 0.085 40);
+  --color-maiz-50: oklch(0.972 0.025 92);
+  --color-maiz-100: oklch(0.935 0.05 90);
+  --color-maiz-600: oklch(0.62 0.105 78);
+  --color-maiz-700: oklch(0.49 0.09 72);
+  --color-paramo-50: oklch(0.968 0.014 140);
+  --color-paramo-100: oklch(0.925 0.028 142);
+  --color-paramo-600: oklch(0.52 0.06 148);
+  --color-paramo-700: oklch(0.43 0.055 150);
+
+  /* Panel: mismo azul UEB */
+  --color-marca-50: oklch(0.965 0.012 250);
+  --color-marca-100: oklch(0.925 0.025 250);
+  --color-marca-600: oklch(0.42 0.085 252);
+  --color-marca-700: oklch(0.36 0.085 255);
+  --color-marca-800: oklch(0.29 0.075 255);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ═══ Movimiento (curvas de impeccable: salida suave, sin rebotes) ═══ */
+:root {
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes deslizar-derecha {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes acercamiento-lento {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+/* Entrada al cargar: <div class="entrar" style="--i:2"> (el número escalona) */
+.entrar {
+  animation: entrar 0.8s var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+.aparecer { animation: aparecer 0.45s var(--ease-out-quart) both; }
+.deslizar-derecha { animation: deslizar-derecha 0.5s var(--ease-out-expo) backwards; }
+
+/* Aparecer al bajar: lo activa src/movimiento.js (solo si hay JavaScript) */
+html.con-revelar .revelar {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+html.con-revelar .revelar.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Panel: cada pantalla aparece rápido (sin coreografía); ventanas suben un poco; barras se llenan */
+.pantalla-entrar { animation: aparecer 0.18s var(--ease-out-quart) backwards; }
+.panel .entrar { animation: none; }
+@keyframes modal-entrar {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.modal-entrar { animation: modal-entrar 0.22s var(--ease-out-expo) backwards; }
+@keyframes barra-crecer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.barra-crecer { transform-origin: left; animation: barra-crecer 0.6s var(--ease-out-expo) both; }
+
+/* Foto activa de la portada: acercamiento lento tipo cine */
+.portada-activa { animation: acercamiento-lento 9s linear both; }
+
+/* ═══ Franja de parroquias (components/publico/FranjaParroquias.jsx) ═══ */
+.franja-foto { transition: transform 1.4s var(--ease-out-expo); }
+.franja-item[data-abierta="true"] .franja-foto { transform: scale(1.06); }
+@media (min-width: 1024px) {
+  .franja-item {
+    flex: 1 1 0;
+    transition: flex-grow 0.7s var(--ease-out-expo), opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  }
+  .franja-item[data-abierta="true"] { flex-grow: 3.2; }
+  .franja-detalle {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.6s var(--ease-out-expo), opacity 0.3s var(--ease-out-quart);
+  }
+  .franja-item[data-abierta="true"] .franja-detalle {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 0.6s var(--ease-out-expo), opacity 0.5s var(--ease-out-quart) 0.2s;
+  }
+}
+
+/* ═══ Panel de administración: tablas y listas con el mismo carácter ═══ */
+.panel { font-family: var(--font-ui); }
+.panel main table thead th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-slate-600);
+  border-bottom: 1px solid var(--color-slate-200);
+}
+.panel main table tbody tr { transition: background-color 0.15s; }
+.panel main table tbody tr:hover { background: var(--color-slate-50); }
+.panel main table td { vertical-align: middle; }
+.panel main .rounded-lg.border.bg-white.shadow-sm { border-radius: 0.5rem; border-color: var(--color-slate-200); box-shadow: none; }
+.panel .campo { border-radius: 0.5rem; }
+.panel .campo:focus { border-color: var(--color-ueb-700); box-shadow: 0 0 0 3px var(--color-ueb-100); }
+
+/* Botones: se hunden al pulsar */
+button:not(:disabled):not(.leaflet-control *):active,
+a.boton:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  html.con-revelar .revelar { opacity: 1; transform: none; }
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+/* Controles de formulario reutilizables */
+@layer components {
+  .campo {
+    @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm
+      outline-none transition focus:border-marca-600 focus:ring-2 focus:ring-marca-100
+      disabled:bg-slate-100 disabled:text-slate-500;
+  }
+  .campo-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-100;
+  }
+  .etiqueta {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+}
+
+/* Leaflet dentro de contenedores flex */
+.leaflet-container {
+  font: inherit;
+  z-index: 0;
+}
