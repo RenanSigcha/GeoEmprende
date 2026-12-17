@@ -94,6 +94,5 @@ src/
 
 ## Autor
 
-**Ing. Jefferson Sánchez** · Ingeniero de Software · [GitHub](https://github.com/Jeffs4nchez)
-
+**Ing. Jefferson Sánchez** 
 Desarrollado para el grupo de investigación de la Universidad Estatal de Bolívar.
