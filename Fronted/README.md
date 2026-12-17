@@ -92,8 +92,11 @@ src/
 └── index.css     Colores, tipografía y estilos globales
 ```
 
-## Autor
+ 
 
 **Ing. Renan Sigcha** 
 **Ing. Jefferson Sanchez**
+## Requisitos
+- []( https://github.com/Jeffs4nchez)  
+ 
 Desarrollado para el grupo de investigación de la Universidad Estatal de Bolívar.
