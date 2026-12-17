@@ -95,4 +95,5 @@ src/
 ## Autor
 
 **Ing. Renan Sigcha** 
+**Ing. Jefferson Sanchez**
 Desarrollado para el grupo de investigación de la Universidad Estatal de Bolívar.
