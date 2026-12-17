@@ -1,2 +1,2 @@
-#  A continucacion el enlace de la pagina web#
+#  A continucación el enlace de la pagina web #
 [Pagina Web Oficial](https://geoemprende.facagei.com/)
