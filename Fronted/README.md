@@ -43,7 +43,7 @@ Este repositorio contiene la aplicación web: el sitio público y el panel de ad
 ## Requisitos
 
 - Node.js 20 o superior
-- El [backend](https://github.com/Jeffs4nchez/sistema-emprendimientos-ueb-backend) en funcionamiento
+- El [backend]( https://github.com/RenanSigcha/GeoEmprende/tree/main/Backend) en funcionamiento
 
 ## Instalación
 
@@ -94,5 +94,5 @@ src/
 
 ## Autor
 
-**Ing. Jefferson Sánchez** 
+**Ing. Renan Sigcha** 
 Desarrollado para el grupo de investigación de la Universidad Estatal de Bolívar.
