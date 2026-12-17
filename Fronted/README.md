@@ -23,9 +23,7 @@ Este repositorio contiene la aplicación web: el sitio público y el panel de ad
 - Reportes territoriales, económicos y sociales con descarga en PDF y Excel.
 - Respaldos de la base de datos.
 
-| Geoportal | Panel de administración |
-|---|---|
-| ![Geoportal](docs/capturas/geoportal.jpg) | ![Panel](docs/capturas/panel.jpg) |
+
 
 | Reportes | En el celular |
 |---|---|
